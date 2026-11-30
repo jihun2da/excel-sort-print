@@ -89,6 +89,10 @@ def _draw_text_centered_v(draw, xy, text, font, fill, align="left"):
         draw.text((x, ty), text, font=font, fill=fill)
 
 
+def _norm_name(v): return "".join(str(v).split()).lower() if v not in (None, "") else ""
+def needs_red_id(e_val, f_val, g_val): return bool((e_val not in (None, "") and "직" in str(e_val)) or (_norm_name(f_val) and _norm_name(g_val) and _norm_name(f_val) in _norm_name(g_val)) or (_norm_name(g_val) and "뿌니마켓" in _norm_name(g_val)))
+    
+
 def draw_cell(draw, x0, y0, x1, y1, no, a_val, e_val, f_val, g_val, a_color, divider_style):
     if a_color:
         draw.rectangle([x0 + NO_W, y0, x0 + NO_W + A_W, y1], fill=a_color)
@@ -118,7 +122,7 @@ def draw_cell(draw, x0, y0, x1, y1, no, a_val, e_val, f_val, g_val, a_color, div
     if e_val not in (None, ""):
         t = str(e_val)
         f = _fit_font(draw, t, (main_x1 - main_x0) - 20, FONT_MAIN, True)
-        _draw_text_centered_v(draw, (main_x0 + 10, (y0 + y_mid) / 2), t, f, "black", "left")
+        _draw_text_centered_v(draw, (main_x0 + 10, (y0 + y_mid) / 2), t, f, ("#FF0000" if needs_red_id(e_val, f_val, g_val) else "black"), "left")
 
     f_str = str(f_val) if f_val not in (None, "") else ""
     g_str = str(g_val) if g_val not in (None, "") else ""
