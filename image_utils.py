@@ -90,7 +90,7 @@ def _draw_text_centered_v(draw, xy, text, font, fill, align="left"):
 
 
 def _norm_name(v): return "".join(str(v).split()).lower() if v not in (None, "") else ""
-def needs_red_id(e_val, f_val, g_val): return bool((e_val not in (None, "") and "직" in str(e_val)) or (_norm_name(f_val) and _norm_name(g_val) and _norm_name(f_val) in _norm_name(g_val)) or (_norm_name(g_val) and "뿌니마켓" in _norm_name(g_val)))
+def needs_red_id(e_val, f_val, g_val): return bool((e_val not in (None, "") and "직" in str(e_val)) or (_norm_name(f_val) and _norm_name(g_val) and _norm_name(f_val) in _norm_name(g_val)) or (len(__import__("re").sub(r"[A-Za-z0-9\s]", "", str(f_val))) >= 2 and __import__("re").sub(r"[A-Za-z0-9\s]", "", str(f_val)) in _norm_name(g_val)) or (_norm_name(g_val) and "뿌니마켓" in _norm_name(g_val)))
     
 
 def draw_cell(draw, x0, y0, x1, y1, no, a_val, e_val, f_val, g_val, a_color, divider_style):
