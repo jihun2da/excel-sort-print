@@ -91,8 +91,8 @@ def _draw_text_centered_v(draw, xy, text, font, fill, align="left"):
 
 def _norm_name(v): return "".join(str(v).split()).lower() if v not in (None, "") else ""
 def needs_red_id(e_val, f_val, g_val): return bool((e_val not in (None, "") and "직" in str(e_val)) or (_norm_name(f_val) and _norm_name(g_val) and _norm_name(f_val) in _norm_name(g_val)) or (len(__import__("re").sub(r"[A-Za-z0-9\s]", "", str(f_val))) >= 2 and __import__("re").sub(r"[A-Za-z0-9\s]", "", str(f_val)) in _norm_name(g_val)) or (_norm_name(g_val) and "뿌니마켓" in _norm_name(g_val)))
-  def _exc_pairs(): p=__import__("os").path.join(__import__("os").path.dirname(__import__("os").path.abspath(__file__)),"예외목록.txt"); return {(_norm_name(l.split("|",1)[0]),_norm_name(l.split("|",1)[1])) for l in (open(p,encoding="utf-8-sig").read().splitlines() if __import__("os").path.exists(p) else []) if "|" in l and not l.strip().startswith("#")}
-    _red_base = needs_red_id
+def _exc_pairs(): p=__import__("os").path.join(__import__("os").path.dirname(__import__("os").path.abspath(__file__)),"예외목록.txt"); return {(_norm_name(l.split("|",1)[0]),_norm_name(l.split("|",1)[1])) for l in (open(p,encoding="utf-8-sig").read().splitlines() if __import__("os").path.exists(p) else []) if "|" in l and not l.strip().startswith("#")}
+_red_base = needs_red_id
 def needs_red_id(e_val, f_val, g_val): return bool(_red_base(e_val, f_val, g_val) or (_norm_name(f_val) and _norm_name(g_val) and (_norm_name(f_val), _norm_name(g_val)) in _exc_pairs()))
     
 
