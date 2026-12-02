@@ -94,6 +94,8 @@ def needs_red_id(e_val, f_val, g_val): return bool((e_val not in (None, "") and 
 def _exc_pairs(): p=__import__("os").path.join(__import__("os").path.dirname(__import__("os").path.abspath(__file__)),"예외목록.txt"); return {(_norm_name(l.split("|",1)[0]),_norm_name(l.split("|",1)[1])) for l in (open(p,encoding="utf-8-sig").read().splitlines() if __import__("os").path.exists(p) else []) if "|" in l and not l.strip().startswith("#")}
 _red_base = needs_red_id
 def needs_red_id(e_val, f_val, g_val): return bool(_red_base(e_val, f_val, g_val) or (_norm_name(f_val) and _norm_name(g_val) and (_norm_name(f_val), _norm_name(g_val)) in _exc_pairs()))
+_red_base2 = needs_red_id
+def needs_red_id(e_val, f_val, g_val): return bool(_red_base2(e_val, f_val, g_val) or (_norm_name(f_val) and _norm_name(g_val) and any(a == _norm_name(f_val) and b[:1] == "*" and len(b) > 1 and b[1:] in _norm_name(g_val) for a, b in _exc_pairs())))
     
 
 def draw_cell(draw, x0, y0, x1, y1, no, a_val, e_val, f_val, g_val, a_color, divider_style):
